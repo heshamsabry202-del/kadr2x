@@ -87,6 +87,8 @@ section { padding: 70px 0; overflow: hidden; }
 .gallery { max-width: 100%; display: flex; gap: 18px; overflow-x: auto; padding: 6px 4px 22px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: rgba(243,67,15,.4) transparent; }
 .gallery figure { flex: 0 0 260px; margin: 0; scroll-snap-align: center; }
 .gallery img { border-radius: 16px; border: 1px solid rgba(254,248,232,.12); box-shadow: 0 18px 50px rgba(0,0,0,.7); }
+.gallery figure.wide { flex-basis: 560px; }
+.gallery figure.wide img { height: auto; }
 .gallery figcaption { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
 
 /* steps */
@@ -190,7 +192,7 @@ footer .sal { width: 100%; text-align: center; color: rgba(254,248,232,.35); fon
     <div class="stats rv">
       <div class="stat"><b>10</b><span>تابات أدوات</span></div>
       <div class="stat"><b>170+</b><span>قالب نص وموشن</span></div>
-      <div class="stat"><b>AR</b><span>كابشن عربي على جهازك</span></div>
+      <div class="stat"><b>56</b><span>ساوند إفكتس ترندي</span></div>
       <div class="stat"><b>ببلاش</b><span>من غير اشتراك</span></div>
     </div>
   </div>
@@ -212,7 +214,8 @@ footer .sal { width: 100%; text-align: center; color: rgba(254,248,232,.35); fon
       <div class="tool rv"><div class="ic">◐</div><h3>Liquid Glass</h3><p>زجاج سايل بيكسر الصورة اللي تحته: كروت، فقاعات، بارات وفريمات، وبيطلع لاير شفاف.</p></div>
       <div class="tool rv"><div class="ic">⚙</div><h3>Flow للكي فريمز</h3><p>منحنيات حركة زي After Effects: Ease، Back، Bounce و Elastic، أو ارسم منحنى بنفسك.</p></div>
       <div class="tool rv"><div class="ic">◉</div><h3>إفكتات الكرياتور</h3><p>بيفصل الشخص بالذكاء الاصطناعي ويعمل عليه إفكتات: آوتلاين، سيلويت، جليتش، دوتون وغيرهم.</p></div>
-      <div class="tool rv"><div class="ic">♪</div><h3>شيل الخلفية · ريتاتش · SFX</h3><p>شيل خلفية أي فيديو، نعّم البشرة، سرعة Ramp جاهزة، ومكتبة أصوات بتنزل على التايملاين.</p></div>
+      <div class="tool rv"><div class="ic">♪</div><h3>مكتبة ساوند إفكتس ترندي</h3><p>56 صوت جاهز من صنع بره الكادر: Deep Boom، Dun Dun، Reveal Hit، ووش، ضربات، كليك ونوتيفيكيشن. اسمعه ودوس + ينزل على التايملاين، وضيف فولدرات أصواتك كمان.</p></div>
+      <div class="tool rv"><div class="ic">✧</div><h3>شيل الخلفية · ريتاتش · سرعة</h3><p>شيل خلفية أي فيديو بالذكاء الاصطناعي، نعّم البشرة بس، وسرعة Ramp جاهزة (مونتاج، رصاصة، فلاش).</p></div>
     </div>
   </div>
 </section>
@@ -232,6 +235,7 @@ footer .sal { width: 100%; text-align: center; color: rgba(254,248,232,.35); fon
       <figure><img loading="lazy" src="img/shot-mock.png" alt="الموك اب"><figcaption>موك اب 3D</figcaption></figure>
       <figure><img loading="lazy" src="img/shot-gl.png" alt="الزجاج"><figcaption>Liquid Glass</figcaption></figure>
       <figure><img loading="lazy" src="img/shot-tl.png" alt="Flow"><figcaption>Flow للكي فريمز</figcaption></figure>
+      <figure class="wide"><img loading="lazy" src="img/shot-sfx.png" alt="مكتبة الأصوات"><figcaption>مكتبة الساوند إفكتس</figcaption></figure>
       <figure><img loading="lazy" src="img/shot-cfx.png" alt="إفكتات الكرياتور"><figcaption>إفكتات الكرياتور</figcaption></figure>
     </div>
   </div>

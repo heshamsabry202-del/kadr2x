@@ -1,0 +1,53 @@
+# Builds Kadr2x-Mac.pkg for every new release (the one made on Windows with the code zip + Setup.exe)
+# and adds it to that release, so the site's "نزّل للماك" button always gets the newest version.
+# Mac programs (bin/, models/, sfx/) come from the "mac-runtime" pre-release; the code from the release zip.
+name: Mac installer
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.1.0)
+        required: true
+      test:
+        description: Test only (build, keep the file as a run artifact, do not touch the release)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  pkg:
+    if: github.event_name == 'workflow_dispatch' || (github.event.release.tag_name != 'mac-runtime' && !github.event.release.prerelease)
+    runs-on: macos-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the code zip and the Mac programs
+        run: |
+          mkdir -p dl Kadr2x
+          # the zip can land a little after the release is published: wait for it
+          for i in $(seq 1 20); do
+            gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p 'Kadr2x-*.zip' -D dl --clobber && ls dl/Kadr2x-*.zip && break
+            echo "waiting for the code zip…"; sleep 30
+          done
+          ZIP=$(ls dl/Kadr2x-*.zip | grep -E 'Kadr2x-[0-9.]+\.zip$' | head -1)
+          [ -n "$ZIP" ] || { echo "no Kadr2x-X.Y.Z.zip in $TAG"; exit 1; }
+          gh release download mac-runtime -R "$GITHUB_REPOSITORY" -p 'Kadr2x-Mac-runtime.zip' -D dl
+          ditto -x -k "$ZIP" Kadr2x
+          unzip -q dl/Kadr2x-Mac-runtime.zip -d Kadr2x
+          grep -o 'ExtensionBundleVersion="[^"]*"' Kadr2x/CSXS/manifest.xml
+      - name: Build Kadr2x-Mac.pkg
+        run: bash mac/build-pkg.sh
+      - name: Add it to the release
+        if: ${{ !inputs.test }}
+        run: gh release upload "$TAG" mac/out/Kadr2x-Mac.pkg -R "$GITHUB_REPOSITORY" --clobber
+      - name: Keep it as a test artifact
+        if: ${{ inputs.test }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kadr2x-Mac-test
+          path: mac/out/Kadr2x-Mac.pkg
+          retention-days: 3

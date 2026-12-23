@@ -18,7 +18,7 @@ done
 
 rm -rf "$STAGE"; mkdir -p "$STAGE/root/Kadr2x" "$STAGE/scripts" "$OUT"
 # only the panel's own files (never stray zips, notes or work files sitting in the folder)
-for n in CSXS css fonts host img js index.html bin models sfx; do
+for n in CSXS css fonts host img js library index.html bin models sfx; do
   [ -e "$PANEL/$n" ] && rsync -a --exclude '*.part' --exclude 'ggml-*.bin' --exclude '._*' "$PANEL/$n" "$STAGE/root/Kadr2x/"
 done
 echo '{ "feed": "https://api.github.com/repos/heshamsabry202-del/kadr2x/releases/latest" }' > "$STAGE/root/Kadr2x/update.json"
